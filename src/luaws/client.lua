@@ -193,7 +193,9 @@ function M:receive()
         self:pong(f.payload)
       end
     elseif f.opcode == frame.OPCODES.PONG then
-      -- Ignore unsolicited or matched pong frames during message read
+      if self.on_pong then
+        self.on_pong(f.payload)
+      end
     elseif f.opcode == frame.OPCODES.CLOSE then
       local code, reason = frame.decode_close(f.payload)
       if self.state == "OPEN" then
