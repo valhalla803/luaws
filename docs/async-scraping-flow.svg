@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="luaws Async Web Scraping and CDP Flow">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <style>
+      .h1 { font: 700 21px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #94a3b8; }
+      .step-num { font: 700 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #38bdf8; letter-spacing: 0.8px; }
+      .card-t { font: 700 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f8fafc; }
+      .code { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+      .badge { font: 700 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+      .note { font: 500 11.5px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="920" height="470" rx="16" fill="url(#bg2)"/>
+
+  <!-- Header -->
+  <text x="34" y="42" class="h1">Asynchronous Web Scraping Flow (AsyncPool + luv + CDP)</text>
+  <text x="34" y="64" class="sub">Single-threaded libuv event loop executing concurrent WebSocket / Chrome DevTools Protocol jobs with backpressure</text>
+
+  <!-- Step 1: Queue -->
+  <rect x="30" y="92" width="200" height="270" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="116" class="step-num">1. TARGET QUEUE</text>
+  <text x="46" y="138" class="card-t">pool:add(url, meta)</text>
+
+  <rect x="46" y="156" width="168" height="44" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="175" class="code">Target #1 · home</text>
+  <text x="58" y="191" class="note">Slot 1 (Active)</text>
+
+  <rect x="46" y="210" width="168" height="44" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="229" class="code">Target #2 · products</text>
+  <text x="58" y="245" class="note">Slot 2 (Active)</text>
+
+  <rect x="46" y="264" width="168" height="44" rx="7" fill="#0f172a" stroke="#64748b" stroke-dasharray="4 3"/>
+  <text x="58" y="283" class="code">Target #3 · pricing</text>
+  <text x="58" y="299" class="note">Queued (Waits for slot)</text>
+
+  <rect x="46" y="322" width="168" height="26" rx="13" fill="#38bdf8"/>
+  <text x="130" y="339" text-anchor="middle" class="badge">max_concurrency = 2</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="230" y1="215" x2="268" y2="215" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 2: Concurrent Workers -->
+  <rect x="270" y="92" width="370" height="270" rx="12" fill="#1e293b" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="288" y="116" class="step-num">2. NON-BLOCKING LIBUV EVENT LOOP (uv.run)</text>
+  <text x="288" y="138" class="card-t">Parallel AsyncClient Workers + CDP RPC</text>
+
+  <!-- Worker 1 -->
+  <rect x="288" y="154" width="334" height="86" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="302" y="176" class="card-t">Worker #1 · AsyncClient (luv TCP)</text>
+  <text x="302" y="196" class="code">1) connect_async + HTTP/1.1 Upgrade</text>
+  <text x="302" y="213" class="code">2) request_rpc("Runtime.evaluate", id=1)</text>
+  <text x="302" y="230" class="code">3) Match JSON reply by id=1 -> done(title)</text>
+
+  <!-- Worker 2 -->
+  <rect x="288" y="254" width="334" height="86" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="302" y="276" class="card-t">Worker #2 · AsyncClient (luv TCP)</text>
+  <text x="302" y="296" class="code">1) connect_async + HTTP/1.1 Upgrade</text>
+  <text x="302" y="313" class="code">2) request_rpc("Runtime.evaluate", id=1)</text>
+  <text x="302" y="330" class="code">3) Auto-PONG + Fragmented Frame Reassembly</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="640" y1="215" x2="678" y2="215" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Step 3: Aggregated Results -->
+  <rect x="680" y="92" width="210" height="270" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="696" y="116" class="step-num" style="fill:#34d399;">3. AGGREGATED OUTPUT</text>
+  <text x="696" y="138" class="card-t">on_done(results)</text>
+
+  <rect x="696" y="156" width="178" height="52" rx="7" fill="#0f172a" stroke="#10b981"/>
+  <text x="708" y="176" class="code">results[1].result</text>
+  <text x="708" y="195" class="note">"Title for /home"</text>
+
+  <rect x="696" y="218" width="178" height="52" rx="7" fill="#0f172a" stroke="#10b981"/>
+  <text x="708" y="238" class="code">results[2].result</text>
+  <text x="708" y="257" class="note">"Title for /products"</text>
+
+  <rect x="696" y="280" width="178" height="52" rx="7" fill="#0f172a" stroke="#10b981"/>
+  <text x="708" y="300" class="code">results[3].result</text>
+  <text x="708" y="319" class="note">"Title for /pricing"</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="30" y="384" width="860" height="58" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="50" y="408" class="card-t">Why this works well for Web Scraping &amp; Real-Time Feeds:</text>
+  <text x="50" y="428" class="sub">Zero thread overhead · Controlled concurrency prevents rate-limit bans · Instant JSON-RPC ID matching for Headless Chrome CDP</text>
+</svg>
