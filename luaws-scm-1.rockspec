@@ -14,13 +14,13 @@ dependencies = {
 build = {
   type = "builtin",
   modules = {
-    ["luaws"] = "src/luaws/init.lua",
-    ["luaws.init"] = "src/luaws/init.lua",
-    ["luaws.client"] = "src/luaws/client.lua",
-    ["luaws.server"] = "src/luaws/server.lua",
-    ["luaws.frame"] = "src/luaws/frame.lua",
-    ["luaws.handshake"] = "src/luaws/handshake.lua",
-    ["luaws.utils"] = "src/luaws/utils.lua",
-    ["luaws.transport"] = "src/luaws/transport/init.lua"
-  }
+      ["luaws"]                     = "src/luaws/init.lua",
+      ["luaws.client"]              = "src/luaws/client.lua",
+      ["luaws.async"]               = "src/luaws/async.lua",
+      ["luaws.frame"]               = "src/luaws/frame.lua",
+      ["luaws.handshake"]           = "src/luaws/handshake.lua",
+      ["luaws.utils"]               = "src/luaws/utils.lua",
+      ["luaws.transport.luasocket"] = "src/luaws/transport/luasocket.lua",
+      ["luaws.transport.luv"]       = "src/luaws/transport/luv.lua",
+   },
 }
