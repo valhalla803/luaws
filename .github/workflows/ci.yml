@@ -12,14 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        luaVersion: [ "5.2", "5.3", "5.4", "luajit" ]
+        luaVersion: [ "5.2", "5.3", "5.4", "luajit-2.1" ]
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Lua
-        uses: leafo/gh-actions-lua@v10
+        uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: ${{ matrix.luaVersion }}
 
@@ -32,7 +32,7 @@ jobs:
           luarocks install luacheck
 
       - name: Run luacheck
-        run: luacheck --globals loadstring src spec
+        run: luacheck src spec --globals loadstring
 
       - name: Run busted test suite
         run: busted -v
