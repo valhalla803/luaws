@@ -1,3 +1,4 @@
+rockspec_format = "3.0"
 package = "luaws"
 version = "scm-1"
 source = {
@@ -6,10 +7,11 @@ source = {
 description = {
   summary = "Modern pure-Lua WebSocket (RFC 6455) library with pluggable transports",
   homepage = "https://github.com/valhalla803/luaws",
-  license = "MIT"
+  license = "MIT",
+labels = { "websocket", "networking", "rfc6455", "pure-lua", "async" },
 }
 dependencies = {
-  "lua >= 5.4"
+  "lua >= 5.1"
 }
 build = {
   type = "builtin",
