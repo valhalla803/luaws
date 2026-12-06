@@ -1,0 +1,5 @@
+*.rock
+lua_modules/
+.luarocks/
+luac.out
+.DS_Store
