@@ -129,4 +129,7 @@ assert(pool.peak_concurrency <= 2, "Exceeded max_concurrency limit")
 assert(final_results[1].result == "Title for /devtools/page/home")
 assert(final_results[2].result == "Title for /devtools/page/products")
 assert(final_results[3].result == "Title for /devtools/page/pricing")
-print(string.format("[cdp_scraper] All 3 pages scraped cleanly over real TCP (peak concurrency: %d).", pool.peak_concurrency))
+print(string.format(
+    "[cdp_scraper] All 3 pages scraped cleanly over real TCP (peak concurrency: %d).",
+    pool.peak_concurrency
+))
