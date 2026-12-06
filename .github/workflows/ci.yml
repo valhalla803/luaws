@@ -27,13 +27,21 @@ jobs:
         uses: leafo/gh-actions-luarocks@v4
         with:
           luaRocksVersion: "3.12.2"
-      - name: Install test and lint tools
+
+      - name: Install test, lint, and async dependencies
         run: |
           luarocks install busted
           luarocks install luacheck
+          luarocks install luv
 
       - name: Run luacheck
-        run: luacheck src spec --globals loadstring
+        run: luacheck src spec examples --globals loadstring
 
       - name: Run busted test suite
         run: busted -v
+
+      - name: Run examples
+        run: |
+          eval "$(luarocks path --bin)"
+          LUA_PATH="src/?.lua;src/?/init.lua;$LUA_PATH" lua examples/basic_client.lua
+          LUA_PATH="src/?.lua;src/?/init.lua;$LUA_PATH" lua examples/cdp_scraper.lua
