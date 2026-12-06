@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="luaws Layered Architecture Diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="accentTeal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { font: 700 22px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #94a3b8; }
+      .layer-label { font: 700 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #cbd5e1; letter-spacing: 1.2px; }
+      .box-title { font: 700 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f8fafc; }
+      .box-sub { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+      .pill { font: 600 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #e2e8f0; }
+    </style>
+  </defs>
+
+  <rect width="920" height="560" rx="16" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="title">luaws — Layered Pure-Lua WebSocket Architecture</text>
+  <text x="36" y="66" class="subtitle">Zero-C-compilation RFC 6455 core with pluggable synchronous and asynchronous transports (Lua 5.2–5.4 &amp; LuaJIT)</text>
+
+  <!-- Layer 1: Public API -->
+  <rect x="30" y="90" width="860" height="106" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="48" y="112" class="layer-label">LAYER 1 · PUBLIC API &amp; HIGH-LEVEL CLIENTS</text>
+
+  <rect x="48" y="124" width="250" height="58" rx="8" fill="#0f172a" stroke="url(#accentBlue)" stroke-width="2"/>
+  <text x="64" y="148" class="box-title">luaws (init.lua)</text>
+  <text x="64" y="168" class="box-sub">connect() · Client · AsyncClient</text>
+
+  <rect x="316" y="124" width="262" height="58" rx="8" fill="#0f172a" stroke="url(#accentBlue)" stroke-width="2"/>
+  <text x="332" y="148" class="box-title">luaws.Client (client.lua)</text>
+  <text x="332" y="168" class="box-sub">Sync send / receive / auto-pong</text>
+
+  <rect x="596" y="124" width="276" height="58" rx="8" fill="#0f172a" stroke="url(#accentPurple)" stroke-width="2"/>
+  <text x="612" y="148" class="box-title">luaws.async (async.lua)</text>
+  <text x="612" y="168" class="box-sub">AsyncClient · request_rpc · AsyncPool</text>
+
+  <!-- Arrows 1 -> 2 -->
+  <line x1="173" y1="196" x2="173" y2="226" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="447" y1="196" x2="447" y2="226" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="734" y1="196" x2="734" y2="226" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Pure-Lua RFC 6455 Core -->
+  <rect x="30" y="228" width="860" height="114" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="48" y="250" class="layer-label">LAYER 2 · PURE-LUA RFC 6455 PROTOCOL CORE</text>
+
+  <rect x="48" y="262" width="266" height="66" rx="8" fill="#0f172a" stroke="url(#accentTeal)" stroke-width="2"/>
+  <text x="64" y="286" class="box-title">luaws.frame</text>
+  <text x="64" y="304" class="box-sub">encode / streaming decode</text>
+  <text x="64" y="319" class="box-sub">masking · 16/64-bit · Ping/Close</text>
+
+  <rect x="330" y="262" width="266" height="66" rx="8" fill="#0f172a" stroke="url(#accentTeal)" stroke-width="2"/>
+  <text x="346" y="286" class="box-title">luaws.handshake</text>
+  <text x="346" y="304" class="box-sub">HTTP/1.1 Upgrade (Client &amp; Server)</text>
+  <text x="346" y="319" class="box-sub">ws/wss URL parser · Sec-Key/Accept</text>
+
+  <rect x="612" y="262" width="260" height="66" rx="8" fill="#0f172a" stroke="url(#accentTeal)" stroke-width="2"/>
+  <text x="628" y="286" class="box-title">luaws.utils</text>
+  <text x="628" y="304" class="box-sub">bit / bit32 / Lua 5.3+ / 5.1 fallback</text>
+  <text x="628" y="319" class="box-sub">Pure-Lua SHA-1 · Base64 · CSPRNG</text>
+
+  <!-- Arrows 2 -> 3 -->
+  <line x1="255" y1="342" x2="255" y2="372" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="665" y1="342" x2="665" y2="372" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Pluggable Transports -->
+  <rect x="30" y="374" width="860" height="106" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="48" y="396" class="layer-label">LAYER 3 · PLUGGABLE TRANSPORT ADAPTERS</text>
+
+  <rect x="48" y="408" width="400" height="58" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="64" y="432" class="box-title">luaws.transport.luasocket (Blocking / TLS)</text>
+  <text x="64" y="452" class="box-sub">LuaSocket TCP + optional LuaSec TLS (wss)</text>
+
+  <rect x="472" y="408" width="400" height="58" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="488" y="432" class="box-title">luaws.transport.luv (Non-Blocking Async)</text>
+  <text x="488" y="452" class="box-sub">libuv event loop · async DNS · timers · read_start</text>
+
+  <!-- Footer Use-Case Pills -->
+  <rect x="30" y="502" width="198" height="34" rx="17" fill="#1e293b" stroke="#334155"/>
+  <text x="129" y="523" text-anchor="middle" class="pill">Chrome CDP Web Scraping</text>
+
+  <rect x="248" y="502" width="198" height="34" rx="17" fill="#1e293b" stroke="#334155"/>
+  <text x="347" y="523" text-anchor="middle" class="pill">Neovim Async Plugins</text>
+
+  <rect x="466" y="502" width="198" height="34" rx="17" fill="#1e293b" stroke="#334155"/>
+  <text x="565" y="523" text-anchor="middle" class="pill">LÖVE2D Game Clients</text>
+
+  <rect x="684" y="502" width="206" height="34" rx="17" fill="#1e293b" stroke="#334155"/>
+  <text x="787" y="523" text-anchor="middle" class="pill">Live Data &amp; LLM Streams</text>
+</svg>
