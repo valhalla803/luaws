@@ -25,7 +25,8 @@ jobs:
 
       - name: Setup LuaRocks
         uses: leafo/gh-actions-luarocks@v4
-
+        with:
+          luaRocksVersion: "3.12.2"
       - name: Install test and lint tools
         run: |
           luarocks install busted
